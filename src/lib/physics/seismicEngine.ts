@@ -107,11 +107,22 @@ export function computeModalProperties(config: BuildingConfig): ModalProperties 
 
   // Lateral shear stiffness per story k = (12 * E * I_total) / h^3
   // Column cross-section scales mildly with building height for realistic engineering design
+// Realistic frame flexibility factor (hollow I-beams / cracked RCC / joint rotation vs rigid solid square)
+  const SECTION_STIFFNESS_FACTOR: Record<MaterialType, number> = {
+    steel: 0.08,    // Hollow W-section steel moment frames (~1.03 Hz for 10 stories)
+    concrete: 0.16, // Cracked RC section per structural design conventions (~1.02 Hz for 10 stories)
+    bamboo: 0.08,   // Flexible lightweight bio-composite frame (~1.22 Hz for 10 stories)
+    masonry: 0.45,  // Stiffer brittle shear walls (~1.21 Hz for 10 stories; higher for low-rise)
+  };
+
+  // Lateral shear stiffness per story k = factor * (12 * E * I_total) / h^3
   const colWidth = 0.42 + n * 0.015;
   const numColumns = 16;
   const momentOfInertia = numColumns * (Math.pow(colWidth, 4) / 12);
   const youngsPa = mat.youngsModulusGPa * 1e9;
-  const storyStiffnessNm = (12 * youngsPa * momentOfInertia) / Math.pow(STORY_HEIGHT_M, 3);
+  const storyStiffnessNm =
+    SECTION_STIFFNESS_FACTOR[config.material] *
+    ((12 * youngsPa * momentOfInertia) / Math.pow(STORY_HEIGHT_M, 3));
 
   // Fundamental angular frequency approximation for uniform shear building:
   // omega_1 ≈ 2 * sqrt(k / m) * sin(pi / (2 * (2n + 1)))
