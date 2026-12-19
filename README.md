@@ -1,5 +1,9 @@
 # QuakeSense — 3D Seismic Wave & Structural Resonance Lab
 
+<p align="center">
+  <img src="./docs/quakesense_thumbnail.png" alt="QuakeSense — 3D Seismic Wave & Structural Resonance Lab" width="840" />
+</p>
+
 An interactive browser-based shake-table simulator for **STEM for Tomorrow 2026** (*Engineering & Infrastructure* / *Mathematics & Physics*). QuakeSense streams live **USGS M5.0+ earthquake metadata** onto a real-time 3D multi-story shear frame, solves coupled structural dynamics with a **4th-order Runge-Kutta (RK4)** integrator, visualizes inter-story drift and **Tuned Mass Damper (TMD)** mitigation, sonifies seismic waves via the **Web Audio API**, and generates structural failure diagnostics with **Google Gemini AI**.
 
 - **Repository:** https://github.com/prabhattopi/quakesense
